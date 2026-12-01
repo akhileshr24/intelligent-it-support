@@ -1,0 +1,28 @@
+[project]
+name = "enterprise-agentic-rag"
+version = "0.1.0"
+description = "Multi-Department Agentic RAG web app using 100% free-tier resources"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi",
+    "uvicorn[standard]",
+    "pydantic>=2.5",
+    "pydantic-settings",
+    "sqlalchemy",
+    "langgraph",
+    "google-genai",
+    "fastembed",
+    "groq>=0.5.0",
+]
+
+[project.optional-dependencies]
+
+[dependency-groups]
+dev = ["pytest", "pytest-mock", "responses"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
