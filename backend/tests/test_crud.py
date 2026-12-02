@@ -60,7 +60,7 @@ def test_delete_document_by_id():
     # Verify document is gone by creating a new session
     session = SessionLocal()
     try:
-        remaining = session.query(Document).get(doc.id)
+        remaining = session.get(Document, doc.id)
         assert remaining is None
     finally:
         session.close()

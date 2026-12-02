@@ -1,67 +1,23 @@
-# Architecture — Multi-Department Agentic RAG
+# System Architecture — Multi-Department Agentic RAG
 
-## End-to-End System Diagram
+![System Architecture](./images/architecture.png)
 
-```mermaid
-flowchart TD
-    subgraph FE["Frontend — React + Vite + Tailwind"]
-        CU["Chat UI"] -->|"SSE Stream"| Uvicorn["Uvicorn (FastAPI)"]
-        FB["Feedback Button"] -->|"POST"| Uvicorn
-        UB["Upload Button"] -->|"multipart/form-data"| Uvicorn
-    end
+## Layer Breakdown
 
-    subgraph BE["Backend — FastAPI + Uvicorn + LangGraph"]
-        REST["REST API Routes"] -->|"LLM calls"| LLM["LLM Client"]
-        REST -->|"Thread state"| DB[("SQLite Checkpointer")]
-        REST -->|"CRUD ops"| DocStore[("Document Store")]
-        LLM -->|"Groq API"| Groq["Groq Free Tier"]
-        LLM -->|"IT web search"| Tavily["Tavily Free API"]
-        LLM -->|"Optional fallback"| Gemini["Google Gemini"]
-    end
+| Layer | Technology | Responsibility |
+|---|---|---|
+| **Frontend** | React 19, Vite, TypeScript, Tailwind CSS v4 | 3-tab workspace: Employee Chat (live SSE Agent Trace), Admin KB Manager, Support Tickets |
+| **API Server** | FastAPI, Uvicorn, Pydantic v2 | REST & SSE endpoints (`/api/admin`, `/api/chat`, `/api/tickets`, `/health`), CORS for `localhost:5173` |
+| **Orchestrator** | LangGraph `StateGraph` + `MemorySaver` | Turn reset, clarification merge, routing, batch grading, max-2 rewrites, IT-only fallback |
+| **LLM Split** | Groq Free Tier (3 independent buckets) | `openai/gpt-oss-20b` (router), `qwen/qwen3.8-27b` (grader), `openai/gpt-oss-120b` (answer) |
+| **Fallback LLM** | Google Gemini (`gemini-2.5-flash`) | Optional fallback when `GEMINI_API_KEY` is set and Groq fails after retries |
+| **Embeddings** | `fastembed` (`BAAI/bge-small-en-v1.5`) | 384-dimensional local ONNX embeddings (CPU, no PyTorch) |
+| **Vector DB** | Pinecone Serverless (`enterprise-support-kb`) | 384-dim `cosine` index with 4 isolated namespaces: `it`, `hr`, `finance`, `legal` |
+| **Relational DB** | SQLite (`backend/app.db`, SQLAlchemy) | Stores `document`, `ticket`, and `feedback` records |
+| **Web Search** | Tavily Search API (`max_results=3`) | Strictly restricted to `it` fallback; blocked for `hr`, `finance`, and `legal` |
 
-    subgraph VE["Vector DB — Pinecone Free Starter"]
-        Pinecone[("Pinecone Index")]
-        Embed["fastembed ONNX"] -->|"384-dim vectors"| Pinecone
-        Search["retrieve_kb"] -->|"namespace search"| Pinecone
-        Pinecone -->|"chunk text + meta"| Search
-    end
+## Rate-Limit Resilience (Groq Free Tier)
 
-    Uvicorn --> REST
-    REST --> Embed
-    REST --> Search
-
-
-flowchart TD
-    RS["Turn Reset: retry_count=0, docs=[], web=[], citations=[], ticket_id=None"]
-    CM["Merge Vague Query with User Reply"]
-    VG{"Query vague or incomplete?"}
-    PA["Ask Clarifying Question"]
-    PI["Pick Namespace: it / hr / finance / legal"]
-
-    NS["Pinecone Search (top_k=4) in Target Namespace"]
-    GP["Batch Grade All Chunks (qwen/qwen3.8-27b)"]
-    SUFF{"Sufficient chunks?"}
-
-    RC{"retry_count lt 2?"}
-    RW["Rewrite Query (openai/gpt-oss-20b) & Increment retry_count"]
-
-    IT_CHK{"Department == it?"}
-    WS["Tavily Web Search (max_results=3)"]
-    WG{"Web results relevant?"}
-
-    GA["Generate Answer + Citations (openai/gpt-oss-120b)"]
-    TK["Create Support Ticket in SQLite (TKT-DEPT-XXXX)"]
-
-    RS --> CM --> VG
-    VG -->|"Yes"| PA
-    VG -->|"No"| PI --> NS --> GP --> SUFF
-
-    SUFF -->|"Yes"| GA
-    SUFF -->|"No"| RC
-    RC -->|"Yes"| RW --> NS
-    RC -->|"No"| IT_CHK
-
-    IT_CHK -->|"Yes"| WS --> WG
-    WG -->|"Yes"| GA
-    WG -->|"No"| TK
-    IT_CHK -->|"No (hr / finance / legal)"| TK    
+- Each model runs in its own **8,000 TPM / 30 RPM / 1,000 RPD** bucket.
+- Router and grader calls use `reasoning_effort="low"` and `max_tokens=400`, stripping `<think>...</think>` tags before JSON parsing.
+- Transient `429` / `RateLimitError` responses retry with backoff (`2s -> 5s -> 10s`).

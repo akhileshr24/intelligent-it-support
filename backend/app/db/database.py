@@ -1,16 +1,52 @@
 """SQLAlchemy database setup for Phase 1."""
-from sqlalchemy import create_engine, Column, Integer, String, DateTime, Text, CheckConstraint
-from sqlalchemy.ext.declarative import declarative_base
-from sqlalchemy.orm import sessionmaker
+from sqlalchemy import create_engine, event, inspect, text, Column, Integer, String, DateTime, Text, CheckConstraint
+from sqlalchemy.orm import declarative_base, sessionmaker
 from datetime import datetime, timezone
 
-engine = create_engine("sqlite:///./app.db", echo=False, )
+engine = create_engine(
+    "sqlite:///./app.db",
+    echo=False,
+    connect_args={"check_same_thread": False, "timeout": 30},
+)
+
+
+@event.listens_for(engine, "connect")
+def _set_sqlite_pragmas(dbapi_connection, _connection_record):
+    cursor = dbapi_connection.cursor()
+    cursor.execute("PRAGMA journal_mode=WAL;")
+    cursor.execute("PRAGMA foreign_keys=ON;")
+    cursor.close()
 SessionLocal = sessionmaker(bind=engine, autoflush=False, autocommit=False, )
 Base = declarative_base()
 
 
-# --- Models ---
+def get_session():
+    """FastAPI dependency that yields a session with guaranteed cleanup."""
+    session = SessionLocal()
+    try:
+        yield session
+    finally:
+        session.close()
 
+
+# FastAPI dependency alias (used by API routers and test overrides)
+get_db = get_session
+
+
+def init_db() -> None:
+    """Create all SQLite tables and add new ticket columns if upgrading an existing DB."""
+    Base.metadata.create_all(bind=engine)
+    inspector = inspect(engine)
+    if "ticket" in inspector.get_table_names():
+        existing_cols = {col["name"] for col in inspector.get_columns("ticket")}
+        with engine.begin() as conn:
+            if "resolved_at" not in existing_cols:
+                conn.execute(text("ALTER TABLE ticket ADD COLUMN resolved_at DATETIME"))
+            if "resolution_note" not in existing_cols:
+                conn.execute(text("ALTER TABLE ticket ADD COLUMN resolution_note TEXT"))
+
+
+# --- Models ---
 
 class Document(Base):
     __tablename__ = "document"
@@ -36,6 +72,8 @@ class Ticket(Base):
     summary = Column(Text, nullable=False)
     status = Column(String(20), nullable=False, default="OPEN")
     created_at = Column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc), nullable=False)
+    resolved_at = Column(DateTime(timezone=True), nullable=True)
+    resolution_note = Column(Text, nullable=True)
 
     __table_args__ = (
         CheckConstraint(department.in_(["it", "hr", "finance", "legal"]), "valid_department"),

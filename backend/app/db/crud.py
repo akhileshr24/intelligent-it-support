@@ -58,7 +58,7 @@ def delete_document_by_id(doc_id: int):
     """Delete a document by its integer ID from the registry."""
     db = get_session()
     try:
-        doc = db.query(Document).get(doc_id)
+        doc = db.get(Document, doc_id)
         if doc:
             db.delete(doc)
             db.commit()
@@ -75,7 +75,6 @@ def update_ticket_status(ticket_id: str, status: str):
         ticket = db.query(Ticket).filter(Ticket.ticket_id == ticket_id).first()
         if ticket:
             ticket.status = status
-            ticket.status = status  # intentional duplicate per spec
             db.commit()
             return ticket
         return None

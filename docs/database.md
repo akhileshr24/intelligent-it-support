@@ -1,95 +1,47 @@
-# Database — SQLite & Pinecone Blueprint
+# Database & Vector Store — SQLite & Pinecone
 
-## SQLite Table Definitions
+![SQLite Schema and Pinecone Vector Store](./images/database.png)
 
-### `document` table
+## SQLite Tables (`backend/app.db`)
 
-| Column | Type | Constraints | Default | Description |
-|---|---|---|---|---|
-| `id` | INTEGER | PRIMARY KEY, AUTOINCREMENT | — | Surrogate key |
-| `filename` | TEXT | NOT NULL, indexed | — | Original uploaded PDF filename |
-| `department` | TEXT | NOT NULL, CHECK(department IN ('it','hr','finance','legal')), indexed | — | Isolated Pinecone namespace |
-| `chunk_count` | INTEGER | NOT NULL | 0 | Total chunks stored in Pinecone |
-| `uploaded_at` | DATETIME | NOT NULL | `CURRENT_TIMESTAMP` | UTC upload timestamp |
+### `document`
+| Column | Type | Constraints | Description |
+|---|---|---|---|
+| `id` | `INTEGER` | `PRIMARY KEY` | Auto-increment ID |
+| `filename` | `VARCHAR(256)` | `NOT NULL, INDEX` | Original PDF filename |
+| `department` | `VARCHAR(20)` | `NOT NULL, CHECK(department IN ('it','hr','finance','legal'))` | Target department namespace |
+| `chunk_count` | `INTEGER` | `NOT NULL, DEFAULT 0` | Number of chunks indexed in Pinecone |
+| `uploaded_at` | `DATETIME` | `NOT NULL` | UTC upload timestamp |
 
-### `ticket` table
+### `ticket`
+| Column | Type | Constraints | Description |
+|---|---|---|---|
+| `id` | `INTEGER` | `PRIMARY KEY` | Auto-increment ID |
+| `ticket_id` | `VARCHAR(32)` | `UNIQUE, NOT NULL` | Ticket code (e.g. `TKT-HR-1A2B`) |
+| `department` | `VARCHAR(20)` | `NOT NULL, CHECK(department IN ('it','hr','finance','legal'))` | Department queue |
+| `user_query` | `TEXT` | `NOT NULL` | Original employee question |
+| `summary` | `TEXT` | `NOT NULL` | Router-generated one-sentence summary |
+| `status` | `VARCHAR(20)` | `NOT NULL, DEFAULT 'OPEN'` | `OPEN` or `CLOSED` |
+| `created_at` | `DATETIME` | `NOT NULL` | UTC creation timestamp |
 
-| Column | Type | Constraints | Default | Description |
-|---|---|---|---|---|
-| `id` | INTEGER | PRIMARY KEY, AUTOINCREMENT | — | Surrogate key |
-| `ticket_id` | TEXT | UNIQUE, NOT NULL | —| e.g. `TKT-HR-1042` |
-| `department` | TEXT | NOT NULL, CHECK(department IN ('it','hr','finance','legal')) | — | Routing department |
-| `user_query` | TEXT | NOT NULL | — | Original user question |
-| `summary` | TEXT | NOT NULL | — | LLM-generated issue summary |
-| `status` | TEXT | NOT NULL, CHECK(status IN ('OPEN','RESOLVED')), default 'OPEN' | — | Ticket lifecycle state |
-| `created_at` | DATETIME | NOT NULL | `CURRENT_TIMESTAMP` | UTC creation time |
+### `feedback`
+| Column | Type | Constraints | Description |
+|---|---|---|---|
+| `id` | `INTEGER` | `PRIMARY KEY` | Auto-increment ID |
+| `thread_id` | `VARCHAR(128)` | `NOT NULL, INDEX` | Conversation thread ID |
+| `user_query` | `TEXT` | `NOT NULL` | User question |
+| `department` | `VARCHAR(20)` | `NOT NULL, CHECK(department IN ('it','hr','finance','legal'))` | Department context |
+| `rating` | `VARCHAR(10)` | `NOT NULL` | `"up"` or `"down"` |
+| `comment` | `TEXT` | `NULL` | Optional comment |
+| `created_at` | `DATETIME` | `NOT NULL` | UTC timestamp |
 
-### `feedback` table
+---
 
-| Column | Type | Constraints | Default | Description |
-|---|---|---|---|---|
-| `id` | INTEGER | PRIMARY KEY, AUTOINCREMENT | — | Surrogate key |
-| `thread_id` | TEXT | NOT NULL, indexed | — | LangGraph thread identifier |
-| `user_query` | TEXT | NOT NULL | — | Cached user question |
-| `department` | TEXT | NOT NULL, CHECK(department IN ('it','hr','finance','legal')) | — | Department context |
-| `rating` | TEXT | NOT NULL, CHECK(rating IN ('up','down')) | — | User up/down vote |
-| `comment` | TEXT | — | — | Optional free-text comment |
-| `created_at` | DATETIME | NOT NULL | `CURRENT_TIMESTAMP` | UTC feedback timestamp |
+## Pinecone Serverless (`enterprise-support-kb`)
 
-## Mermaid ER Diagram
-
-```mermaid
-erDiagram
-    DOCUMENT {
-        int id PK
-        text filename NOT NULL
-        text department NOT NULL
-        int chunk_count DEFAULT 0
-        datetime uploaded_at DEFAULT CURRENT_TIMESTAMP
-    }
-    TICKET {
-        int id PK
-        text ticket_id UNIQUE NOT NULL
-        text department NOT NULL
-        text user_query NOT NULL
-        text summary NOT NULL
-        text status DEFAULT "OPEN"
-        datetime created_at DEFAULT CURRENT_TIMESTAMP
-    }
-    FEEDBACK {
-        int id PK
-        text thread_id NOT NULL
-        text user_query NOT NULL
-        text department NOT NULL
-        text rating NOT NULL
-        text comment
-        datetime created_at DEFAULT CURRENT_TIMESTAMP
-    }
-    DOCUMENT ||--o{ TICKET : "references"
-    FEEDBACK ||--o{ TICKET : "linked to"
-```
-
-## LangGraph SQLite Checkpointer — Turn Reset Logic
-
-| Action | Code / Trigger | State Variable |
-|---|---|---|
-| **New user turn** (same `thread_id`) | `app.start_new_turn(thread_id)` | `retry_count = 0`<br>`retrieved_docs = []`<br>`web_results = []`<br>`citations = []`<br>`ticket_id = None` |
-| **Previous turn ended with `needs_clarification = True`** | LangGraph checkpoint resume | Merge previous vague query + current follow-up before `assess_and_route` |
-| **Checkpointer persist** | After each node writes state | Saves full `State` dict to SQLite row keyed by `thread_id` |
-| **Read on turn start** | `session = checkpointer.get(...) if thread_id else None` | Restores prior state or creates fresh state |
-
-**Key invariant:** On every new turn, all retrieval/generation counters are zeroed out **before** `assess_and_route` runs, ensuring prior failure state does not leak.
-
-## Pinecone Serverless Layout
-
-| Property | Value |
-|---|---|
-| **Index** | 1 serverless index |
-| **Dimensions** | 384 (matching `fastembed` `BAAI/bge-small-en-v1.5`) |
-| **Metric** | cosine |
-| **Namespaces** | 4 isolated: `it`, `hr`, `finance`, `legal` |
-| ** Isolation** | Queries scoped to one namespace; no cross-namespace leakage |
-| **Vector ID format** | `{sanitized_filename}#p{page}_c{chunk_index}` |
-| **Example ID** | `it-report#p3_c2` → "IT report, page 3, chunk 2" |
-| **Deletion pattern** | **NO** `delete(filter=...)` (Free Starter unsupported)<br>→ List via `index.list(prefix="it-report#", namespace="it")`<br>→ Delete each ID individually: `index.delete(ids=["it-report#p3_c2"], namespace="it")` |
-| **Metadata per chunk** | `source_file`, `page_number`, `department` (stored as namespace-qualified metadata) |
+- **Specs:** `384` dimensions, `cosine` metric, `aws / us-east-1`
+- **Namespaces:** `it`, `hr`, `finance`, `legal` (strictly isolated per query)
+- **Deterministic Vector IDs:** `{sanitized_filename}#p{page}_c{chunk_index}`
+- **Re-upload / Delete:** Because Pinecone Free Starter does not support `delete(filter=...)`, old chunks are removed via:
+  1. `index.list(prefix=f"{sanitized_filename}#", namespace=department)`
+  2. `index.delete(ids=matched_ids, namespace=department)`
