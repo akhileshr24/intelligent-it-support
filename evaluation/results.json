@@ -1,0 +1,1377 @@
+{
+  "timestamp_utc": "2026-12-04T06:44:03.783448+00:00",
+  "corpus": {
+    "finance": 16,
+    "hr": 17,
+    "it": 24,
+    "legal": 15
+  },
+  "dataset_size": 60,
+  "retrieval": {
+    "overall": {
+      "count": 60,
+      "precision_at_4": 0.425,
+      "recall_at_4": 0.8556,
+      "hit_rate_at_4": 0.9833,
+      "mrr": 0.9333,
+      "ndcg_at_4": 0.8421
+    },
+    "top_k": {
+      "k=1": {
+        "count": 60,
+        "precision_at_1": 0.8833,
+        "recall_at_1": 0.525,
+        "hit_rate_at_1": 0.8833,
+        "mrr": 0.8833,
+        "ndcg_at_1": 0.8833
+      },
+      "k=2": {
+        "count": 60,
+        "precision_at_2": 0.65,
+        "recall_at_2": 0.7083,
+        "hit_rate_at_2": 0.9833,
+        "mrr": 0.9333,
+        "ndcg_at_2": 0.8141
+      },
+      "k=4": {
+        "count": 60,
+        "precision_at_4": 0.425,
+        "recall_at_4": 0.8556,
+        "hit_rate_at_4": 0.9833,
+        "mrr": 0.9333,
+        "ndcg_at_4": 0.8421
+      }
+    },
+    "by_department": {
+      "finance": {
+        "count": 15,
+        "precision_at_4": 0.4667,
+        "recall_at_4": 0.9222,
+        "hit_rate_at_4": 1.0,
+        "mrr": 0.9667,
+        "ndcg_at_4": 0.9096
+      },
+      "hr": {
+        "count": 15,
+        "precision_at_4": 0.4333,
+        "recall_at_4": 0.9111,
+        "hit_rate_at_4": 1.0,
+        "mrr": 0.9333,
+        "ndcg_at_4": 0.874
+      },
+      "it": {
+        "count": 15,
+        "precision_at_4": 0.4167,
+        "recall_at_4": 0.7556,
+        "hit_rate_at_4": 0.9333,
+        "mrr": 0.9,
+        "ndcg_at_4": 0.7609
+      },
+      "legal": {
+        "count": 15,
+        "precision_at_4": 0.3833,
+        "recall_at_4": 0.8333,
+        "hit_rate_at_4": 1.0,
+        "mrr": 0.9333,
+        "ndcg_at_4": 0.8238
+      }
+    },
+    "embedding_separation": {
+      "mean_relevant_cosine": 0.7259,
+      "mean_non_relevant_cosine": 0.6212,
+      "mean_margin": 0.1047
+    }
+  },
+  "ragas": {
+    "overall": {
+      "count": 54,
+      "faithfulness": 0.9365,
+      "answer_relevancy": 0.9135,
+      "context_precision": 0.8951,
+      "context_recall": 0.9722
+    },
+    "by_department": {
+      "finance": {
+        "count": 15,
+        "faithfulness": 0.9433,
+        "answer_relevancy": 0.9062,
+        "context_precision": 0.9444,
+        "context_recall": 1.0
+      },
+      "hr": {
+        "count": 15,
+        "faithfulness": 0.9635,
+        "answer_relevancy": 0.909,
+        "context_precision": 0.9148,
+        "context_recall": 1.0
+      },
+      "it": {
+        "count": 15,
+        "faithfulness": 0.8867,
+        "answer_relevancy": 0.9367,
+        "context_precision": 0.8463,
+        "context_recall": 0.9333
+      },
+      "legal": {
+        "count": 9,
+        "faithfulness": 0.963,
+        "answer_relevancy": 0.8944,
+        "context_precision": 0.8611,
+        "context_recall": 0.9444
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "fin-01",
+      "department": "finance",
+      "question": "Who owns the Finance Policy Manual and what is its review cycle?",
+      "retrieved_chunk_ids": [
+        "company_finance_kb_pdf#p2_c2",
+        "company_finance_kb_pdf#p1_c1",
+        "company_finance_kb_pdf#p6_c15",
+        "company_finance_kb_pdf#p6_c16"
+      ],
+      "relevant_chunk_ids": [
+        "company_finance_kb_pdf#p2_c2"
+      ],
+      "answer": "The Finance Policy Manual is owned by the **Finance Department**, and it is reviewed **every\u202f12\u202fmonths or whenever a material process changes** (Source: Company_Finance_KB.pdf, Page\u202f2).",
+      "reference": "The Finance Department maintains and owns the manual, and its review cycle is every 12 months or when a material process changes.",
+      "ragas": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.9546,
+        "context_precision": 1.0,
+        "context_recall": 1.0
+      }
+    },
+    {
+      "id": "fin-02",
+      "department": "finance",
+      "question": "What are the Finance Department's typical responsibilities for Budgeting and Accounts Payable?",
+      "retrieved_chunk_ids": [
+        "company_finance_kb_pdf#p2_c2",
+        "company_finance_kb_pdf#p2_c3",
+        "company_finance_kb_pdf#p1_c1",
+        "company_finance_kb_pdf#p6_c15"
+      ],
+      "relevant_chunk_ids": [
+        "company_finance_kb_pdf#p2_c2",
+        "company_finance_kb_pdf#p2_c3"
+      ],
+      "answer": "The Finance Department\u2019s typical duties include:\n\n* **Budgeting** \u2013 preparing the company\u2019s budgets, monitoring actual spending against those budgets, and reporting any variances.\u202f(Source: Company_Finance_KB.pdf (Page\u202f2))\n\n* **Accounts\u202fpayable** \u2013 reviewing supplier invoices and coordinating the approved payments for those invoices.\u202f(Source: Company_Finance_KB.pdf (Page\u202f2))",
+      "reference": "Budgeting prepares budgets, monitors spending, and reports variances. Accounts payable reviews supplier invoices and coordinates approved payments.",
+      "ragas": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.8906,
+        "context_precision": 1.0,
+        "context_recall": 1.0
+      }
+    },
+    {
+      "id": "fin-03",
+      "department": "finance",
+      "question": "What details must be included when submitting a budget request?",
+      "retrieved_chunk_ids": [
+        "company_finance_kb_pdf#p2_c3",
+        "company_finance_kb_pdf#p3_c6",
+        "company_finance_kb_pdf#p3_c5",
+        "company_finance_kb_pdf#p6_c15"
+      ],
+      "relevant_chunk_ids": [
+        "company_finance_kb_pdf#p2_c3"
+      ],
+      "answer": "When you submit a budget request you must capture\u202fall of the following\u202finformation:\n\n* The **requesting team**  \n* The **business purpose** for the spend  \n* The **estimated amount** to be spent  \n* The **cost category** the expense falls under  \n* The **expected timing** (when the spend will occur)  \n* A **supporting quotation** (or other cost evidence)  \n* The **approving manager\u2019s** name/approval  \n* An indication of whether the request is **new, recurring, or a change to an existing allocation**  \n\n(Source: Company_Finance_KB.pdf, Page\u202f2)",
+      "reference": "Include the requesting team, business purpose, estimated amount, cost category, expected timing, supporting quotation, approving manager, and whether the request is new, recurring, or a change to an existing allocation.",
+      "ragas": {
+        "faithfulness": 0.875,
+        "answer_relevancy": 0.9404,
+        "context_precision": 0.8333,
+        "context_recall": 1.0
+      }
+    },
+    {
+      "id": "fin-04",
+      "department": "finance",
+      "question": "What is a budget variance and what should a team do if it expects to exceed its budget?",
+      "retrieved_chunk_ids": [
+        "company_finance_kb_pdf#p2_c4",
+        "company_finance_kb_pdf#p2_c3",
+        "company_finance_kb_pdf#p6_c15",
+        "company_finance_kb_pdf#p5_c12"
+      ],
+      "relevant_chunk_ids": [
+        "company_finance_kb_pdf#p2_c3",
+        "company_finance_kb_pdf#p2_c4",
+        "company_finance_kb_pdf#p5_c13"
+      ],
+      "answer": "A **budget variance** is simply the gap between what was planned to be spent and what is actually being spent\u202f\u2013\u202fthe difference between the approved budget and the real\u2011world out\u2011lays (Company_Finance_KB.pdf, p.\u202f2).\n\nIf a team foresees that it will go over its allocated budget, it must **notify its manager and the Finance department before any further commitment is made** and supply the supporting details for a variance review (e.g., cost\u2011centre, approved budget amount, actual spend to date, forecasted spend and the reason for the overrun) (Company_Finance_KB.pdf, p.\u202f2; also see the \u201cTeam expects to exceed its budget\u201d scenario on p.\u202f6).",
+      "reference": "A budget variance is the difference between planned and actual spending; do not change figures or reclassify costs merely to match the budget. For an expected overspend, inform the manager and Finance before making the commitment and request review.",
+      "ragas": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.9796,
+        "context_precision": 1.0,
+        "context_recall": 1.0
+      }
+    },
+    {
+      "id": "fin-05",
+      "department": "finance",
+      "question": "What are the six steps in the purchasing process and what rule applies to approval limits?",
+      "retrieved_chunk_ids": [
+        "company_finance_kb_pdf#p3_c5",
+        "company_finance_kb_pdf#p3_c6",
+        "company_finance_kb_pdf#p5_c12",
+        "company_finance_kb_pdf#p2_c3"
+      ],
+      "relevant_chunk_ids": [
+        "company_finance_kb_pdf#p2_c4",
+        "company_finance_kb_pdf#p3_c5"
+      ],
+      "answer": "The purchasing process consists of six sequential steps:\n\n1. **Request** \u2013 Describe the business need, supplier, estimated cost, delivery details and budget code (if known).  \n2. **Manager review** \u2013 The manager checks the business need and confirms budget availability.  \n3. **Required approvals** \u2013 Obtain all approvals required by the current delegation\u2011of\u2011authority process.  \n4. **Purchase order** \u2013 Where required, obtain an approved purchase order before the supplier begins work.  \n5. **Receipt** \u2013 Confirm that the goods or services were received as agreed.  \n6. **Record** \u2013 Retain the request, approvals, purchase order and receipt evidence in the approved systems.  \n\n**Rule on approval limits:**\u202fPurchases must not be broken into smaller requests to stay under an approval limit, and verbal discussions do not count as formal approval unless the approved process explicitly allows it (Source: Company_Finance_KB.pdf, Page\u202f3).",
+      "reference": "The six steps are Request, Manager review, Required approvals, Purchase order, Receipt, and Record. Do not split a purchase into smaller requests to avoid an approval limit, and do not treat a verbal discussion as formal approval unless explicitly permitted.",
+      "ragas": {
+        "faithfulness": 0.9,
+        "answer_relevancy": 0.8441,
+        "context_precision": 1.0,
+        "context_recall": 1.0
+      }
+    },
+    {
+      "id": "fin-06",
+      "department": "finance",
+      "question": "What invoice details does Finance check when processing a supplier invoice?",
+      "retrieved_chunk_ids": [
+        "company_finance_kb_pdf#p3_c6",
+        "company_finance_kb_pdf#p6_c15",
+        "company_finance_kb_pdf#p3_c5",
+        "company_finance_kb_pdf#p4_c8"
+      ],
+      "relevant_chunk_ids": [
+        "company_finance_kb_pdf#p3_c5",
+        "company_finance_kb_pdf#p3_c6"
+      ],
+      "answer": "Finance verifies a set of specific fields on every supplier invoice before it is paid.\u202fThe required checks are:\n\n* **Supplier details** \u2013 the supplier\u2019s name and the approved payment details.  \n* **Invoice reference** \u2013 the invoice number and the invoice date.  \n* **Purchase reference** \u2013 the purchase\u2011order number or other approved request that authorises the spend.  \n* **Description** \u2013 the goods or services supplied and the relevant quantities.  \n* **Amount** \u2013 the subtotal, any taxes, the currency and the total amount due.  \n* **Receipt evidence** \u2013 confirmation that the goods or services were actually received (when required).  \n\n(Source: Company_Finance_KB.pdf, Page\u202f3)",
+      "reference": "Finance checks supplier details and approved payment details, invoice number and date, purchase order or approved request reference, goods or services description and quantities, subtotal, taxes, currency, total amount, and receipt evidence.",
+      "ragas": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.9154,
+        "context_precision": 1.0,
+        "context_recall": 1.0
+      }
+    },
+    {
+      "id": "fin-07",
+      "department": "finance",
+      "question": "What should I do if a supplier invoice amount does not match the purchase order?",
+      "retrieved_chunk_ids": [
+        "company_finance_kb_pdf#p3_c6",
+        "company_finance_kb_pdf#p5_c13",
+        "company_finance_kb_pdf#p4_c8",
+        "company_finance_kb_pdf#p6_c15"
+      ],
+      "relevant_chunk_ids": [
+        "company_finance_kb_pdf#p3_c6",
+        "company_finance_kb_pdf#p5_c13",
+        "company_finance_kb_pdf#p6_c15"
+      ],
+      "answer": "If an invoice amount differs from the purchase\u2011order amount,\u202fdo\u202fnot adjust the invoice yourself.\u202fPlace the invoice into the appropriate review process, notify the business owner, and forward the invoice together with all supporting documentation (e.g., purchase order, receipt evidence) to the Finance team for review.\u202f(Source: Company_Finance_KB.pdf\u202fPage\u202f5; also see Page\u202f3 for the general \u201cinvoice mismatch\u201d procedure).",
+      "reference": "Do not change the amount yourself. Place the item into review and send the invoice and supporting details (including invoice number, supplier, purchase order, amount difference, and receipt evidence) to Finance.",
+      "ragas": {
+        "faithfulness": 0.8,
+        "answer_relevancy": 0.9348,
+        "context_precision": 1.0,
+        "context_recall": 1.0
+      }
+    },
+    {
+      "id": "fin-08",
+      "department": "finance",
+      "question": "What information and evidence must be included in an employee expense claim?",
+      "retrieved_chunk_ids": [
+        "company_finance_kb_pdf#p3_c6",
+        "company_finance_kb_pdf#p3_c7",
+        "company_finance_kb_pdf#p5_c13",
+        "company_finance_kb_pdf#p6_c15"
+      ],
+      "relevant_chunk_ids": [
+        "company_finance_kb_pdf#p3_c6",
+        "company_finance_kb_pdf#p3_c7",
+        "company_finance_kb_pdf#p5_c13"
+      ],
+      "answer": "An employee expense claim must contain\u202fall of the following\u202finformation and supporting evidence:\n\n* **Business purpose** \u2013 a brief explanation of why the expense was required for company work.  \n* **Transaction date, amount and currency** \u2013 the correct date the expense was incurred and the exact amount spent.  \n* **Expense category** \u2013 the category that best matches the nature of the transaction.  \n* **Receipt or other accepted supporting evidence** \u2013 a clear, legible receipt (or other approved proof) confirming the purchase.  \n* **Manager (and any additional) approval** \u2013 documented approval from the employee\u2019s manager before the claim is processed.  \n\nThese items must be entered in the approved expense\u2011submission system within the timeframe set by company policy (Company_Finance_KB.pdf, p.\u202f3\u20114).  \n\n(Source: Company_Finance_KB.pdf (Page\u202f3); Company_Finance_KB.pdf (Page\u202f5))",
+      "reference": "Provide the business purpose, correct transaction date, amount and currency, matching expense category, manager and required approvals, and a clear receipt or other accepted supporting evidence.",
+      "ragas": {
+        "faithfulness": 0.875,
+        "answer_relevancy": 0.9483,
+        "context_precision": 1.0,
+        "context_recall": 1.0
+      }
+    },
+    {
+      "id": "fin-09",
+      "department": "finance",
+      "question": "Can I claim a personal purchase as a business expense or alter a missing receipt?",
+      "retrieved_chunk_ids": [
+        "company_finance_kb_pdf#p3_c7",
+        "company_finance_kb_pdf#p5_c13",
+        "company_finance_kb_pdf#p3_c6",
+        "company_finance_kb_pdf#p4_c8"
+      ],
+      "relevant_chunk_ids": [
+        "company_finance_kb_pdf#p3_c7",
+        "company_finance_kb_pdf#p5_c13"
+      ],
+      "answer": "No.\u202fCompany policy permits only legitimate business\u2011related purchases to be claimed, and personal purchases must not be submitted as business expenses.\u202fIf a receipt is missing you must follow the company\u2019s exception process\u2014you are not allowed to create or alter a receipt.\u202f(Source: Company_Finance_KB.pdf\u202fPage\u202f5; Source: Company_Finance_KB.pdf\u202fPage\u202f3)",
+      "reference": "No. Personal expenses must not be submitted as business expenses, duplicate claims are prohibited, and you must not create or alter a receipt; follow the company's exception process if a receipt is missing.",
+      "ragas": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.8701,
+        "context_precision": 1.0,
+        "context_recall": 1.0
+      }
+    },
+    {
+      "id": "fin-10",
+      "department": "finance",
+      "question": "A supplier emailed new bank details. Can I update them based on the email?",
+      "retrieved_chunk_ids": [
+        "company_finance_kb_pdf#p4_c8",
+        "company_finance_kb_pdf#p5_c13",
+        "company_finance_kb_pdf#p3_c6",
+        "company_finance_kb_pdf#p6_c15"
+      ],
+      "relevant_chunk_ids": [
+        "company_finance_kb_pdf#p3_c6",
+        "company_finance_kb_pdf#p4_c8",
+        "company_finance_kb_pdf#p5_c13"
+      ],
+      "answer": "No.\u202fYou must not update a supplier\u2019s bank details based only on an email request. The change must be independently verified using a trusted contact method already on record and processed through the approved procedure.\u202f(Source: Company_Finance_KB.pdf (Page\u202f5); also reinforced on Page\u202f4).",
+      "reference": "No. Do not rely only on the email or the phone number, link, or reply address in the request; pause processing and independently verify the change using a trusted contact method already on record.",
+      "ragas": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.9438,
+        "context_precision": 1.0,
+        "context_recall": 1.0
+      }
+    },
+    {
+      "id": "fin-11",
+      "department": "finance",
+      "question": "What information should be included when reporting a customer invoice or payment issue?",
+      "retrieved_chunk_ids": [
+        "company_finance_kb_pdf#p3_c6",
+        "company_finance_kb_pdf#p4_c9",
+        "company_finance_kb_pdf#p4_c8",
+        "company_finance_kb_pdf#p6_c15"
+      ],
+      "relevant_chunk_ids": [
+        "company_finance_kb_pdf#p4_c8",
+        "company_finance_kb_pdf#p4_c9"
+      ],
+      "answer": "When you report a customer\u2011invoice or payment problem, you must provide the full set of identifying details so Finance can investigate the issue.\u202fInclude:\n\n*\u202fCustomer name  \n*\u202fInvoice number  \n*\u202fInvoice date  \n*\u202fAmount and currency  \n*\u202fDue date  \n*\u202fAny relevant correspondence (e.g., emails, notes)  \n\nSend this information through the approved Finance channel and do not share the customer\u2019s financial data with anyone who is not authorised.\u202f(Source: Company_Finance_KB.pdf, Page\u202f4)",
+      "reference": "Include the customer name, invoice number, invoice date, amount, currency, due date, and relevant correspondence, and do not share customer financial information with unauthorised people.",
+      "ragas": {
+        "faithfulness": 0.9,
+        "answer_relevancy": 0.9659,
+        "context_precision": 0.5833,
+        "context_recall": 1.0
+      }
+    },
+    {
+      "id": "fin-12",
+      "department": "finance",
+      "question": "What is financial reconciliation and can records be deleted or overwritten to hide an error?",
+      "retrieved_chunk_ids": [
+        "company_finance_kb_pdf#p4_c9",
+        "company_finance_kb_pdf#p4_c10",
+        "company_finance_kb_pdf#p6_c16",
+        "company_finance_kb_pdf#p2_c3"
+      ],
+      "relevant_chunk_ids": [
+        "company_finance_kb_pdf#p4_c9"
+      ],
+      "answer": "Financial reconciliation is the process of comparing records from different sources\u202f\u2014\u202fsuch as invoices, expense claims, payment confirmations, and account statements\u202f\u2014\u202fto identify missing, duplicated, or inconsistent entries (Source: Company_Finance_KB.pdf (Page\u202f4)).  \n\nNo, records may not be deleted, overwritten, or concealed to hide an error. The policy explicitly states that financial records must be retained and that any attempt to delete, overwrite, or hide them is prohibited; suspected incorrect or unauthorized entries should be reported to Finance (Source: Company_Finance_KB.pdf (Page\u202f4)).",
+      "reference": "Reconciliation compares records from different sources to identify missing, duplicated, or inconsistent entries. Never delete, overwrite, or conceal financial records to hide an error; report suspected incorrect entries to Finance.",
+      "ragas": {
+        "faithfulness": 0.8,
+        "answer_relevancy": 0.7948,
+        "context_precision": 1.0,
+        "context_recall": 1.0
+      }
+    },
+    {
+      "id": "fin-13",
+      "department": "finance",
+      "question": "What are the warning signs of financial fraud and how should suspected fraud be reported?",
+      "retrieved_chunk_ids": [
+        "company_finance_kb_pdf#p4_c10",
+        "company_finance_kb_pdf#p4_c9",
+        "company_finance_kb_pdf#p5_c13",
+        "company_finance_kb_pdf#p6_c15"
+      ],
+      "relevant_chunk_ids": [
+        "company_finance_kb_pdf#p4_c10",
+        "company_finance_kb_pdf#p5_c13"
+      ],
+      "answer": "The finance manual lists several red\u2011flags that may indicate fraudulent activity, including:\n\n* **Unexpected payment instructions** \u2013 a request that differs from the normal process or from prior communications.  \n* **Changed bank\u2011account details** \u2013 a supplier or partner suddenly provides new banking information.  \n* **Duplicate invoices** \u2013 the same invoice number or amount appears more than once.  \n* **Unusual urgency** \u2013 pressure to complete a payment or change quickly without the usual checks.  \n* **Requests to share credentials** \u2013 any ask for passwords, one\u2011time passcodes or banking authentication details.  \n\nIf you notice any of these signs, you must **report the suspicion immediately** to both the Finance department and the appropriate Security team. When reporting, you should:\n\n1. Preserve all related emails, invoices and transaction references.  \n2. Do **not** attempt to contact the suspected fraudster yourself or alter any records.  \n3. Provide the relevant details (e.g., customer or supplier name, invoice number, amount, correspondence) through the approved reporting channel.  \n\n(Source: Company_Finance_KB.pdf, Page\u202f4)",
+      "reference": "Warning signs include unexpected payment instructions, changed bank details, duplicate invoices, unusual urgency, and requests to share credentials. Preserve relevant emails, invoices, and transaction references, report promptly to Finance and Security, and do not contact a suspected fraudster yourself.",
+      "ragas": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.8546,
+        "context_precision": 1.0,
+        "context_recall": 1.0
+      }
+    },
+    {
+      "id": "fin-14",
+      "department": "finance",
+      "question": "Can confidential financial reports be uploaded to personal cloud storage or unapproved AI tools?",
+      "retrieved_chunk_ids": [
+        "company_finance_kb_pdf#p4_c11",
+        "company_finance_kb_pdf#p4_c10",
+        "company_finance_kb_pdf#p5_c14",
+        "company_finance_kb_pdf#p4_c9"
+      ],
+      "relevant_chunk_ids": [
+        "company_finance_kb_pdf#p4_c10",
+        "company_finance_kb_pdf#p4_c11",
+        "company_finance_kb_pdf#p5_c13"
+      ],
+      "answer": "No. Confidential financial reports must not be uploaded to personal cloud storage or any unapproved AI tools; they should only be stored and shared using approved company storage and sharing methods.\u202f(Source: Company_Finance_KB.pdf, Page\u202f4)",
+      "reference": "No. Limit access to authorised employees, use approved storage and sharing tools, verify recipients, and do not upload confidential financial information to personal storage or unapproved AI services.",
+      "ragas": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.9081,
+        "context_precision": 1.0,
+        "context_recall": 1.0
+      }
+    },
+    {
+      "id": "fin-15",
+      "department": "finance",
+      "question": "What Finance escalation priority applies to suspected fraudulent payments versus routine invoice queries?",
+      "retrieved_chunk_ids": [
+        "company_finance_kb_pdf#p5_c12",
+        "company_finance_kb_pdf#p6_c15",
+        "company_finance_kb_pdf#p4_c9",
+        "company_finance_kb_pdf#p4_c10"
+      ],
+      "relevant_chunk_ids": [
+        "company_finance_kb_pdf#p5_c12"
+      ],
+      "answer": "- **Suspected fraudulent payments** are classified as **Critical** priority, requiring immediate contact with Finance and Security through approved urgent channels. (Source: Company_Finance_KB.pdf, Page\u202f5)\n\n- **Routine invoice queries** (e.g., standard invoice, reimbursement status, or budget clarification) are classified as **Normal** priority and should be submitted through the standard Finance request channel. (Source: Company_Finance_KB.pdf, Page\u202f5)",
+      "reference": "Critical priority applies to suspected fraudulent payments, active unauthorised transfers, or exposed financial credentials (contact Finance and Security immediately). Normal priority applies to routine invoice queries, reimbursement status, or budget clarification.",
+      "ragas": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.8475,
+        "context_precision": 0.75,
+        "context_recall": 1.0
+      }
+    },
+    {
+      "id": "hr-01",
+      "department": "hr",
+      "question": "Who owns the HR Policy Manual and how often is it reviewed?",
+      "retrieved_chunk_ids": [
+        "company_hr_kb_pdf#p2_c2",
+        "company_hr_kb_pdf#p1_c1",
+        "company_hr_kb_pdf#p6_c15",
+        "company_hr_kb_pdf#p3_c5"
+      ],
+      "relevant_chunk_ids": [
+        "company_hr_kb_pdf#p2_c2"
+      ],
+      "answer": "The HR Policy Manual is owned by the **Human Resources Department**, and its review cycle is **every\u202f12\u202fmonths (or whenever a material process changes)**\u3010Company_HR_KB.pdf (Page\u202f2)\u3011.",
+      "reference": "The Human Resources Department maintains the manual, and its review cycle is every 12 months or when a material process changes.",
+      "ragas": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 1.0,
+        "context_precision": 1.0,
+        "context_recall": 1.0
+      }
+    },
+    {
+      "id": "hr-02",
+      "department": "hr",
+      "question": "What are HR's typical responsibilities for Onboarding and Separation?",
+      "retrieved_chunk_ids": [
+        "company_hr_kb_pdf#p2_c4",
+        "company_hr_kb_pdf#p2_c3",
+        "company_hr_kb_pdf#p5_c12",
+        "company_hr_kb_pdf#p2_c2"
+      ],
+      "relevant_chunk_ids": [
+        "company_hr_kb_pdf#p2_c3"
+      ],
+      "answer": "**Onboarding** \u2013 HR is responsible for coordinating all of the pre\u2011start and early\u2011day activities that get a new hire up and running.  This includes\u202f\u202fco\u2011ordinating joining documents, orientation sessions and access\u2011request set\u2011ups with the relevant teams, as well as maintaining the authorised employee record and helping the new employee understand the company, role, policies and required work systems\u202f(Source: Company_HR_KB.pdf\u202fPage\u202f2).\n\n**Separation** \u2013 HR manages the end\u2011of\u2011employment process.  It records the resignation or separation notice, coordinates the exit steps (hand\u2011over of work, return of company property, and removal of system access), completes the required exit records and feedback, and works with IT, Finance/payroll and the manager to ensure final payroll and asset return are handled correctly\u202f(Source: Company_HR_KB.pdf\u202fPage\u202f5; also see \u201cSeparation\u202fCoordinate exit steps, handover and company asset return\u201d on Page\u202f2).",
+      "reference": "Onboarding coordinates joining documents, orientation, and access requests with relevant teams. Separation coordinates exit steps, handover, and company asset return.",
+      "ragas": {
+        "faithfulness": 0.7857,
+        "answer_relevancy": 0.9809,
+        "context_precision": 0.5,
+        "context_recall": 1.0
+      }
+    },
+    {
+      "id": "hr-03",
+      "department": "hr",
+      "question": "What are the seven steps of the recruitment process and how must candidate information be handled?",
+      "retrieved_chunk_ids": [
+        "company_hr_kb_pdf#p2_c4",
+        "company_hr_kb_pdf#p2_c3",
+        "company_hr_kb_pdf#p3_c5",
+        "company_hr_kb_pdf#p2_c2"
+      ],
+      "relevant_chunk_ids": [
+        "company_hr_kb_pdf#p2_c3",
+        "company_hr_kb_pdf#p2_c4"
+      ],
+      "answer": "**Recruitment \u2013 seven steps**\n\n1. **Hiring request** \u2013 The manager submits the role, business need, responsibilities and required skills.  \n2. **Approval** \u2013 Required head\u2011count and budget approvals are obtained.  \n3. **Job posting** \u2013 HR prepares or reviews the job description and publishes it through approved channels.  \n4. **Screening** \u2013 Applications are reviewed against role\u2011related criteria.  \n5. **Interviews** \u2013 Interviewers assess candidates consistently and record job\u2011related feedback.  \n6. **Selection** \u2013 The hiring manager and HR complete the required selection approvals.  \n7. **Offer** \u2013 HR coordinates the approved offer and the necessary pre\u2011joining steps.  \n\n**Handling of candidate information**\n\nCandidate data must be treated as confidential and can be accessed **only by people directly involved in the recruitment process**. HR must not promise a role, salary or joining date unless authorised, and unnecessary personal information should not be collected; any sensitive documents must be stored in approved, restricted\u2011access systems.  \n\n*Sources: Company_HR_KB.pdf (Page\u202f2) \u2013 recruitment steps and confidentiality requirements.*",
+      "reference": "The seven steps are Hiring request, Approval, Job posting, Screening, Interviews, Selection, and Offer. Candidate information must be handled confidentially and accessed only by people involved in recruitment; do not promise a role, salary, or joining date unless authorised.",
+      "ragas": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.9074,
+        "context_precision": 1.0,
+        "context_recall": 1.0
+      }
+    },
+    {
+      "id": "hr-04",
+      "department": "hr",
+      "question": "What onboarding activities happen before joining, on joining day, and for system access?",
+      "retrieved_chunk_ids": [
+        "company_hr_kb_pdf#p3_c5",
+        "company_hr_kb_pdf#p2_c4",
+        "company_hr_kb_pdf#p2_c3",
+        "company_hr_kb_pdf#p5_c13"
+      ],
+      "relevant_chunk_ids": [
+        "company_hr_kb_pdf#p3_c5"
+      ],
+      "answer": "**Before joining** \u2013 HR collects the required joining documents through approved, secure channels.\u202f(Source: Company_HR_KB.pdf\u202fPage\u202f3)  \n\n**On joining day** \u2013 The employee completes all joining formalities and is introduced to the team.\u202f(Source: Company_HR_KB.pdf\u202fPage\u202f3)  \n\n**System access** \u2013 HR coordinates email, device and application access with IT, based on the approved access requests.\u202f(Source: Company_HR_KB.pdf\u202fPage\u202f3)",
+      "reference": "Before joining, required joining documents are collected through approved secure channels. On joining day, joining formalities are completed and the employee is introduced to the team. For system access, HR coordinates email, device, and application access with IT based on approved requests.",
+      "ragas": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.8812,
+        "context_precision": 0.8333,
+        "context_recall": 1.0
+      }
+    },
+    {
+      "id": "hr-05",
+      "department": "hr",
+      "question": "How should an employee correct a missing or incorrect attendance entry?",
+      "retrieved_chunk_ids": [
+        "company_hr_kb_pdf#p3_c6",
+        "company_hr_kb_pdf#p3_c5",
+        "company_hr_kb_pdf#p6_c15",
+        "company_hr_kb_pdf#p5_c13"
+      ],
+      "relevant_chunk_ids": [
+        "company_hr_kb_pdf#p3_c5",
+        "company_hr_kb_pdf#p5_c13",
+        "company_hr_kb_pdf#p6_c15"
+      ],
+      "answer": "An employee should submit a correction request through the approved HR\u202for attendance system. The request must include the date of the entry, the recorded (or missing) entry, the correction being requested and a brief explanation. Once submitted, the employee\u2019s manager will review the correction according to the current process. (Source: Company_HR_KB.pdf (Page\u202f3); Company_HR_KB.pdf (Page\u202f5))",
+      "reference": "Submit a correction request through the approved HR or attendance system including the date, recorded entry, requested correction, and a brief explanation for manager review.",
+      "ragas": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.7735,
+        "context_precision": 1.0,
+        "context_recall": 1.0
+      }
+    },
+    {
+      "id": "hr-06",
+      "department": "hr",
+      "question": "What is the expected action for planned leave versus unexpected illness or emergency?",
+      "retrieved_chunk_ids": [
+        "company_hr_kb_pdf#p3_c6",
+        "company_hr_kb_pdf#p5_c13",
+        "company_hr_kb_pdf#p6_c15",
+        "company_hr_kb_pdf#p4_c9"
+      ],
+      "relevant_chunk_ids": [
+        "company_hr_kb_pdf#p3_c6",
+        "company_hr_kb_pdf#p5_c13"
+      ],
+      "answer": "- **Planned leave:** Submit the leave dates and type through the approved leave\u2011management system and wait for the required approval.\u202f(Source: Company_HR_KB.pdf (Page\u202f3))\n\n- **Unexpected illness or emergency:** Notify your manager through the approved channel as soon as reasonably possible and then follow the company\u2019s absence process.\u202f(Source: Company_HR_KB.pdf (Page\u202f3))",
+      "reference": "For planned leave, submit dates and leave type through the approved system and wait for required approval. For unexpected illness or emergency, notify the manager through the approved channel as soon as reasonably possible and follow the absence process.",
+      "ragas": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.8797,
+        "context_precision": 1.0,
+        "context_recall": 1.0
+      }
+    },
+    {
+      "id": "hr-07",
+      "department": "hr",
+      "question": "If a leave request is declined, what should I do, and does the HR sample manual define leave entitlements?",
+      "retrieved_chunk_ids": [
+        "company_hr_kb_pdf#p6_c15",
+        "company_hr_kb_pdf#p3_c6",
+        "company_hr_kb_pdf#p6_c16",
+        "company_hr_kb_pdf#p3_c7"
+      ],
+      "relevant_chunk_ids": [
+        "company_hr_kb_pdf#p3_c6",
+        "company_hr_kb_pdf#p3_c7",
+        "company_hr_kb_pdf#p6_c15"
+      ],
+      "answer": "If your leave request is declined, you should **discuss alternatives with your manager or HR** rather than assuming the request is approved\u202f(Source: Company_HR_KB.pdf, Page\u202f3).  \n\nThe sample HR manual **does not define specific leave entitlements**; it notes that leave categories, eligibility, balances and approval rules are set by the current company policy and are not established in this fictional document\u202f(Source: Company_HR_KB.pdf, Page\u202f3).",
+      "reference": "Discuss alternatives with your manager or HR and do not assume the request is approved. The sample manual does not establish a leave entitlement or specify leave balances.",
+      "ragas": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.9758,
+        "context_precision": 1.0,
+        "context_recall": 1.0
+      }
+    },
+    {
+      "id": "hr-08",
+      "department": "hr",
+      "question": "What information should be provided for a missing payslip or possible salary discrepancy?",
+      "retrieved_chunk_ids": [
+        "company_hr_kb_pdf#p3_c7",
+        "company_hr_kb_pdf#p4_c8",
+        "company_hr_kb_pdf#p5_c14",
+        "company_hr_kb_pdf#p6_c15"
+      ],
+      "relevant_chunk_ids": [
+        "company_hr_kb_pdf#p3_c7",
+        "company_hr_kb_pdf#p5_c14",
+        "company_hr_kb_pdf#p6_c15"
+      ],
+      "answer": "For a **missing payslip**, the employee should supply the\u202fpay period\u202fand their\u202femployee reference\u202fvia the approved secure channel.  \n\nFor a **possible salary discrepancy**, the employee should provide the\u202fpay period, the specific\u202fpayslip entry\u202fthat appears incorrect, and a brief description of the difference they have identified.  \n\n(Source: Company_HR_KB.pdf, Page\u202f3)",
+      "reference": "For a missing payslip, provide the pay period and employee reference through the approved secure channel. For a possible salary discrepancy, provide the pay period, relevant payslip entry, and a short description of the difference.",
+      "ragas": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.9267,
+        "context_precision": 1.0,
+        "context_recall": 1.0
+      }
+    },
+    {
+      "id": "hr-09",
+      "department": "hr",
+      "question": "Can employees send passwords, one-time passcodes, or full bank credentials in payroll support messages?",
+      "retrieved_chunk_ids": [
+        "company_hr_kb_pdf#p4_c8",
+        "company_hr_kb_pdf#p3_c7",
+        "company_hr_kb_pdf#p5_c13",
+        "company_hr_kb_pdf#p6_c15"
+      ],
+      "relevant_chunk_ids": [
+        "company_hr_kb_pdf#p4_c8"
+      ],
+      "answer": "No. Employees are prohibited from sending passwords, one\u2011time passcodes, or full bank\u2011account credentials in payroll\u2011support communications.\u202f(Source: Company_HR_KB.pdf, Page\u202f4)",
+      "reference": "No. Payroll information is confidential, and employees must not send passwords, one-time passcodes, or full bank credentials by email or chat.",
+      "ragas": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.9713,
+        "context_precision": 1.0,
+        "context_recall": 1.0
+      }
+    },
+    {
+      "id": "hr-10",
+      "department": "hr",
+      "question": "Can I request another employee's salary details, and what if employee data is sent to the wrong recipient?",
+      "retrieved_chunk_ids": [
+        "company_hr_kb_pdf#p5_c14",
+        "company_hr_kb_pdf#p4_c8",
+        "company_hr_kb_pdf#p6_c15",
+        "company_hr_kb_pdf#p5_c13"
+      ],
+      "relevant_chunk_ids": [
+        "company_hr_kb_pdf#p4_c8",
+        "company_hr_kb_pdf#p4_c9",
+        "company_hr_kb_pdf#p5_c14",
+        "company_hr_kb_pdf#p6_c16"
+      ],
+      "answer": "No.\u202fEmployee salary information is confidential and may be shared only with\u202fauthorised\u202fpeople who have a legitimate business purpose\u202f(Source:\u202fCompany_HR_KB.pdf\u202fPage\u202f5).  \n\nIf personal or salary data is accidentally sent to the wrong recipient, you must\u202freport the incident\u202fpromptly to HR and the appropriate Security or Privacy team\u202f(Source:\u202fCompany_HR_KB.pdf\u202fPage\u202f4).",
+      "reference": "No. Employee salary, personal, medical, and performance information is confidential and shared only with authorised people for legitimate business purposes. If sent to the wrong recipient, report it promptly to HR and Security or Privacy.",
+      "ragas": {
+        "faithfulness": 0.6667,
+        "answer_relevancy": 0.9325,
+        "context_precision": 0.9167,
+        "context_recall": 1.0
+      }
+    },
+    {
+      "id": "hr-11",
+      "department": "hr",
+      "question": "What should I do if I want to report a workplace concern that involves my manager?",
+      "retrieved_chunk_ids": [
+        "company_hr_kb_pdf#p4_c9",
+        "company_hr_kb_pdf#p6_c15",
+        "company_hr_kb_pdf#p3_c6",
+        "company_hr_kb_pdf#p5_c13"
+      ],
+      "relevant_chunk_ids": [
+        "company_hr_kb_pdf#p4_c9",
+        "company_hr_kb_pdf#p5_c14"
+      ],
+      "answer": "If a workplace concern involves your manager, you should not rely on that manager to handle it.\u202fInstead, report the issue through an alternative HR or formal reporting channel (e.g., the designated HR or independent reporting system) so the matter can be addressed independently.\u202f(Source: Company_HR_KB.pdf (Page\u202f4))",
+      "reference": "Use an alternative HR or formal reporting channel provided by the company rather than relying only on that manager.",
+      "ragas": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.9573,
+        "context_precision": 0.9167,
+        "context_recall": 1.0
+      }
+    },
+    {
+      "id": "hr-12",
+      "department": "hr",
+      "question": "Can HR guarantee that a workplace complaint will remain completely confidential?",
+      "retrieved_chunk_ids": [
+        "company_hr_kb_pdf#p6_c15",
+        "company_hr_kb_pdf#p4_c8",
+        "company_hr_kb_pdf#p4_c9",
+        "company_hr_kb_pdf#p6_c16"
+      ],
+      "relevant_chunk_ids": [
+        "company_hr_kb_pdf#p4_c9",
+        "company_hr_kb_pdf#p4_c10",
+        "company_hr_kb_pdf#p6_c15"
+      ],
+      "answer": "No. HR cannot promise absolute confidentiality for a workplace complaint.\u202fHR will restrict the information to only those who need it to review and address the concern, but relevant details may need to be shared with appropriate parties as part of the investigation (Source: Company_HR_KB.pdf (Page\u202f6); also see the guidance on handling concerns discreetly and not promising absolute confidentiality (Company_HR_KB.pdf, Page\u202f4)).",
+      "reference": "No. HR handles concerns discreetly and restricts information to people who need it, but cannot promise absolute confidentiality because relevant details may need to be shared to review and address the concern.",
+      "ragas": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.9224,
+        "context_precision": 1.0,
+        "context_recall": 1.0
+      }
+    },
+    {
+      "id": "hr-13",
+      "department": "hr",
+      "question": "What details must be included in a Learning and Development training request?",
+      "retrieved_chunk_ids": [
+        "company_hr_kb_pdf#p4_c10",
+        "company_hr_kb_pdf#p4_c11",
+        "company_hr_kb_pdf#p4_c8",
+        "company_hr_kb_pdf#p2_c3"
+      ],
+      "relevant_chunk_ids": [
+        "company_hr_kb_pdf#p4_c10"
+      ],
+      "answer": "A Learning\u202f&\u202fDevelopment training request must contain:\n\n* the **course or skill area** being requested,  \n* the **business reason** for the training,  \n* the **estimated cost** of the course,  \n* the **time commitment** required, and  \n* **manager approval** when it is required.  \n\n(Source: Company_HR_KB.pdf, Page\u202f4)",
+      "reference": "Include the course or skill area, business reason, estimated cost, time commitment, and manager approval where required.",
+      "ragas": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.9636,
+        "context_precision": 1.0,
+        "context_recall": 1.0
+      }
+    },
+    {
+      "id": "hr-14",
+      "department": "hr",
+      "question": "What steps are involved in employee separation and exit?",
+      "retrieved_chunk_ids": [
+        "company_hr_kb_pdf#p5_c12",
+        "company_hr_kb_pdf#p6_c16",
+        "company_hr_kb_pdf#p6_c15",
+        "company_hr_kb_pdf#p2_c3"
+      ],
+      "relevant_chunk_ids": [
+        "company_hr_kb_pdf#p5_c12",
+        "company_hr_kb_pdf#p6_c15"
+      ],
+      "answer": "The exit process consists of the following sequential actions:\n\n1. **Resignation or separation notice** \u2013 HR records the notice through the approved process and confirms next steps.  \n2. **Handover** \u2013 The employee\u2019s manager arranges transfer of work, documents and responsibilities.  \n3. **Company\u2011property return** \u2013 Coordination of the return of devices, access cards and any other assets.  \n4. **System\u2011access changes** \u2013 IT disables or modifies system access according to authorised instructions.  \n5. **Final payroll** \u2013 Finance/payroll processes the final salary and any other applicable items.  \n6. **Exit records** \u2013 HR completes all required exit documentation and any feedback process.  \n\n(Source: Company_HR_KB.pdf, Page\u202f5)",
+      "reference": "Record the resignation or separation notice through the approved HR process, complete work handover with the manager, return company devices and access cards, IT removes system access, Finance/payroll processes final pay, and HR completes exit records; do not delete company records or retain confidential data.",
+      "ragas": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.7963,
+        "context_precision": 0.8056,
+        "context_recall": 1.0
+      }
+    },
+    {
+      "id": "hr-15",
+      "department": "hr",
+      "question": "What HR escalation priority applies to immediate employee safety threats versus routine leave or payslip questions?",
+      "retrieved_chunk_ids": [
+        "company_hr_kb_pdf#p5_c13",
+        "company_hr_kb_pdf#p6_c16",
+        "company_hr_kb_pdf#p6_c15",
+        "company_hr_kb_pdf#p4_c9"
+      ],
+      "relevant_chunk_ids": [
+        "company_hr_kb_pdf#p5_c13"
+      ],
+      "answer": "- **Immediate employee\u2011safety threats** are treated as a **high\u2011priority / urgent** matter.  The guidance says to use the company\u2019s emergency or urgent reporting channel and notify HR (and Security/Privacy as needed) right away (Source: *Company_HR_KB.pdf*\u202fPage\u202f5).\n\n- **Routine HR requests such as leave, attendance, onboarding or payslip questions** are classified as **normal\u2011 or low\u2011priority** items.  These are handled through the standard HR request channel without any special escalation (Source: *Company_HR_KB.pdf*\u202fPage\u202f5).",
+      "reference": "Critical priority applies to an immediate threat to employee safety or ongoing disclosure of sensitive employee data (use the emergency/urgent channel and notify HR/Security). Normal priority applies to routine leave, attendance, onboarding, or payslip process questions.",
+      "ragas": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.7663,
+        "context_precision": 0.75,
+        "context_recall": 1.0
+      }
+    },
+    {
+      "id": "it-01",
+      "department": "it",
+      "question": "Who maintains the IT Operations and Support Manual and who does it apply to?",
+      "retrieved_chunk_ids": [
+        "company_it_kb_pdf#p2_c2",
+        "company_it_kb_pdf#p8_c24",
+        "company_it_kb_pdf#p4_c11",
+        "company_it_kb_pdf#p1_c1"
+      ],
+      "relevant_chunk_ids": [
+        "company_it_kb_pdf#p2_c2"
+      ],
+      "answer": "The **IT Operations and Support Manual** is **maintained by the Information Technology Department**.\u202fIt is intended for **employees, contractors, and approved service users**.\u202f(Source: Company_IT_KB.pdf, Page\u202f2)",
+      "reference": "It is maintained by the Information Technology Department (Document owner: IT Service Desk Manager) and applies to employees, contractors, and approved service users, reviewed every 12 months or after a major IT policy change.",
+      "ragas": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.9696,
+        "context_precision": 1.0,
+        "context_recall": 1.0
+      }
+    },
+    {
+      "id": "it-02",
+      "department": "it",
+      "question": "What are standard IT support hours and what information should an employee include in a support ticket?",
+      "retrieved_chunk_ids": [
+        "company_it_kb_pdf#p2_c3",
+        "company_it_kb_pdf#p8_c24",
+        "company_it_kb_pdf#p4_c10",
+        "company_it_kb_pdf#p2_c2"
+      ],
+      "relevant_chunk_ids": [
+        "company_it_kb_pdf#p2_c3",
+        "company_it_kb_pdf#p3_c6",
+        "company_it_kb_pdf#p6_c18"
+      ],
+      "answer": "**Standard IT support hours**  \n- Monday\u202fto\u202fFriday,\u202f9:00\u202fAM\u202f\u2013\u202f6:00\u202fPM (company holidays are excluded)\u3010Company_IT_KB.pdf (Page\u202f2)\u3011.  \n\n**Information to include in a support ticket**  \nWhen raising a ticket, employees should provide:  \n\n1. Their name, department and contact details.  \n2. The device name or asset tag.  \n3. The affected service.  \n4. Their location or remote\u2011work status.  \n5. The time the issue began.  \n6. The business impact.  \n7. The exact error message.  \n8. Any troubleshooting steps already attempted.  \n\n(Employees must avoid including passwords, one\u2011time codes, private keys or other authentication secrets, and should check screenshots for confidential data before attaching them.)\u3010Company_IT_KB.pdf (Page\u202f2)\u3011",
+      "reference": "Standard support hours are Monday to Friday, 9:00 AM to 6:00 PM, excluding company holidays. A ticket should include name, department, contact details, device/asset tag, affected service, location/remote status, start time and frequency, business impact, exact error message, and troubleshooting already attempted.",
+      "ragas": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.9595,
+        "context_precision": 1.0,
+        "context_recall": 1.0
+      }
+    },
+    {
+      "id": "it-03",
+      "department": "it",
+      "question": "What sensitive data must never be included in an IT support ticket or attached screenshots?",
+      "retrieved_chunk_ids": [
+        "company_it_kb_pdf#p5_c15",
+        "company_it_kb_pdf#p5_c14",
+        "company_it_kb_pdf#p4_c10",
+        "company_it_kb_pdf#p8_c24"
+      ],
+      "relevant_chunk_ids": [
+        "company_it_kb_pdf#p2_c3",
+        "company_it_kb_pdf#p3_c6",
+        "company_it_kb_pdf#p6_c18"
+      ],
+      "answer": "Sensitive information such as **confidential meeting links and private messages** must never be placed in an IT support ticket or included in any attached screenshots.\u202fThe policy explicitly warns employees not to share these items in public support channels (Source: Company_IT_KB.pdf (Page\u202f4)).",
+      "reference": "Never include passwords, one-time passcodes, private keys, or other authentication secrets, and check screenshots before attaching them to ensure they do not expose confidential or personal information.",
+      "ragas": {
+        "faithfulness": 0.3333,
+        "answer_relevancy": 0.7876,
+        "context_precision": 0.0,
+        "context_recall": 0.0
+      }
+    },
+    {
+      "id": "it-04",
+      "department": "it",
+      "question": "How do Critical and High incident priorities differ in the IT manual?",
+      "retrieved_chunk_ids": [
+        "company_it_kb_pdf#p2_c4",
+        "company_it_kb_pdf#p2_c3",
+        "company_it_kb_pdf#p6_c17",
+        "company_it_kb_pdf#p3_c6"
+      ],
+      "relevant_chunk_ids": [
+        "company_it_kb_pdf#p2_c4"
+      ],
+      "answer": "**Critical priority** incidents involve a **major business service outage or a serious security threat that affects many users or the entire organization** (e.g., a company\u2011wide network outage, suspected ransomware, a compromised privileged account, or a production service outage)\u3010Company_IT_KB.pdf (Page 2)\u3011.  \n\n**High priority** incidents affect **a single team or a business\u2011critical user** who cannot perform essential work and for which no reasonable workaround exists (e.g., a department file\u2011server failure, remote VPN outage, or repeated database failures affecting a business application)\u3010Company_IT_KB.pdf (Page 2)\u3011.  \n\nIn short, Critical incidents have broader, organization\u2011wide impact and often involve security concerns, whereas High incidents are limited to a specific team or critical user but still prevent essential work without a viable workaround.",
+      "reference": "Critical means a major business service is unavailable, a serious security incident is suspected, or many users cannot perform essential work (such as a company-wide network outage or ransomware). High means a team or business-critical user cannot perform essential work with no reasonable workaround (such as a remote VPN outage or department file server unavailable).",
+      "ragas": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.9028,
+        "context_precision": 0.8333,
+        "context_recall": 1.0
+      }
+    },
+    {
+      "id": "it-05",
+      "department": "it",
+      "question": "What should I do if I forget my password or my account becomes locked after repeated sign-in failures?",
+      "retrieved_chunk_ids": [
+        "company_it_kb_pdf#p3_c7",
+        "company_it_kb_pdf#p6_c19",
+        "company_it_kb_pdf#p4_c9",
+        "company_it_kb_pdf#p7_c20"
+      ],
+      "relevant_chunk_ids": [
+        "company_it_kb_pdf#p3_c7",
+        "company_it_kb_pdf#p6_c18",
+        "company_it_kb_pdf#p6_c19"
+      ],
+      "answer": "- **Forgotten password** \u2013 Verify you are using the correct company username and that Caps\u202fLock is off, then go to the company\u2011approved password\u2011reset portal and complete the identity\u2011verification steps. If the portal is down or you cannot finish verification, open a ticket with the Service\u202fDesk\u202f(Source: Company_IT_KB.pdf\u202fPage\u202f3).\n\n- **Account locked after repeated sign\u2011in failures** \u2013 Immediately stop any further sign\u2011in attempts, note the application, time and the exact error message, and contact the Service\u202fDesk. The Service\u202fDesk will confirm the account status and run the approved unlock procedure (or direct you to the password\u2011reset process if needed) (Source: Company_IT_KB.pdf\u202fPage\u202f3; also summarized on Page\u202f6).",
+      "reference": "For a forgotten password, verify your username and Caps Lock and use the company-approved password reset portal. If the account becomes locked, stop repeated sign-in attempts, record the application, time, and displayed error, and contact the Service Desk.",
+      "ragas": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.9904,
+        "context_precision": 0.9167,
+        "context_recall": 1.0
+      }
+    },
+    {
+      "id": "it-06",
+      "department": "it",
+      "question": "What should I do if I receive an unexpected MFA prompt I did not initiate?",
+      "retrieved_chunk_ids": [
+        "company_it_kb_pdf#p6_c19",
+        "company_it_kb_pdf#p7_c22",
+        "company_it_kb_pdf#p4_c9",
+        "company_it_kb_pdf#p3_c7"
+      ],
+      "relevant_chunk_ids": [
+        "company_it_kb_pdf#p3_c7",
+        "company_it_kb_pdf#p5_c14",
+        "company_it_kb_pdf#p6_c19"
+      ],
+      "answer": "If you get an MFA prompt that you didn\u2019t start, **do not approve it**.\u202fReport the prompt right away using the company\u2019s approved IT or security reporting channel (e.g., Service\u202fDesk or designated security ticket system).\u202fThis ensures the incident is investigated promptly.  \n\n**Source:** Company_IT_KB.pdf (Page\u202f6)\u202f\u2013 \u201cDo not approve it. Report the prompt immediately through the approved IT or security channel.\u201d; also reiterated in the \u201cSuspicious authentication activity\u201d section (Page\u202f3).",
+      "reference": "Do not approve an authentication or MFA request you did not initiate, and report it immediately through the approved IT or security channel.",
+      "ragas": {
+        "faithfulness": 0.5,
+        "answer_relevancy": 0.9649,
+        "context_precision": 1.0,
+        "context_recall": 1.0
+      }
+    },
+    {
+      "id": "it-07",
+      "department": "it",
+      "question": "What must be included in an access permission request and what principle governs access?",
+      "retrieved_chunk_ids": [
+        "company_it_kb_pdf#p3_c8",
+        "company_it_kb_pdf#p6_c19",
+        "company_it_kb_pdf#p2_c5",
+        "company_it_kb_pdf#p5_c16"
+      ],
+      "relevant_chunk_ids": [
+        "company_it_kb_pdf#p3_c7",
+        "company_it_kb_pdf#p3_c8"
+      ],
+      "answer": "An access\u2011permission request must specify\u202f:\n\n* the **resource** (e.g., folder, business application, or administrative function)  \n* the **business reason** for the access  \n* the **required access level**  \n* **manager approval** when it is required  \n\nAccess is then granted based on the **least\u2011privilege principle** (granting only the minimum rights needed).  \n\n(Source: Company_IT_KB.pdf\u202fPage\u202f3)",
+      "reference": "Identify the resource, business reason, required access level, and manager approval where required; access is granted according to least-privilege principles.",
+      "ragas": {
+        "faithfulness": 0.8,
+        "answer_relevancy": 0.9141,
+        "context_precision": 1.0,
+        "context_recall": 1.0
+      }
+    },
+    {
+      "id": "it-08",
+      "department": "it",
+      "question": "What steps should I follow if office Wi-Fi is unavailable, and when should I report a shared network incident?",
+      "retrieved_chunk_ids": [
+        "company_it_kb_pdf#p3_c8",
+        "company_it_kb_pdf#p4_c9",
+        "company_it_kb_pdf#p6_c19",
+        "company_it_kb_pdf#p4_c12"
+      ],
+      "relevant_chunk_ids": [
+        "company_it_kb_pdf#p3_c8",
+        "company_it_kb_pdf#p6_c19",
+        "company_it_kb_pdf#p7_c20"
+      ],
+      "answer": "- **Troubleshoot the Wi\u2011Fi loss**  \n  1. Verify that Wi\u2011Fi is turned on and that airplane mode is off.  \n  2. Make sure you are selecting the approved corporate SSID.  \n  3. Disconnect from the network, then reconnect.  \n  4. If the problem persists, restart the device.  \n\n- **When to report a shared\u2011network incident**  \n  - If **several employees in the same office location** cannot connect, treat it as a possible shared network incident.  \n  - Report it with the **office location, network name, approximate start time, and the number of affected users**.  \n\n(Source: Company_IT_KB.pdf, Page\u202f3)",
+      "reference": "Check that Wi-Fi is enabled, airplane mode is disabled, and the approved corporate network is selected; disconnect, reconnect, and restart if appropriate. Report a shared network incident with location, network name, start time, and affected user count if multiple employees are affected.",
+      "ragas": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.8881,
+        "context_precision": 0.8333,
+        "context_recall": 1.0
+      }
+    },
+    {
+      "id": "it-09",
+      "department": "it",
+      "question": "What should I do when my VPN fails to connect and can I install a third-party VPN client?",
+      "retrieved_chunk_ids": [
+        "company_it_kb_pdf#p4_c9",
+        "company_it_kb_pdf#p6_c18",
+        "company_it_kb_pdf#p6_c19",
+        "company_it_kb_pdf#p4_c12"
+      ],
+      "relevant_chunk_ids": [
+        "company_it_kb_pdf#p4_c9"
+      ],
+      "answer": "When a VPN won\u2019t connect, follow the prescribed troubleshooting flow:\n\n1. Verify that the general internet connection is working.  \n2. Restart the **approved** VPN client.  \n3. Check that the system date and time are correct.  \n4. Retry the connection and, if MFA is required, complete it only if you initiated the session.  \n5. Record any authentication or certificate error you see.  \n6. If the problem affects multiple remote users, document the scope (location, user count, error text, start time) and report the business impact.  \n\n**Do not** install any third\u2011party VPN software or alter security settings to work around the issue. Only the company\u2011approved VPN client may be used.  \n\n(Source: Company_IT_KB.pdf, Page\u202f4)",
+      "reference": "Check general internet connectivity, restart the approved VPN client, verify system date and time, retry (completing MFA only if you initiated it), and record the exact authentication or certificate error. Do not install third-party VPN software or change security settings to bypass the problem.",
+      "ragas": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.9152,
+        "context_precision": 1.0,
+        "context_recall": 1.0
+      }
+    },
+    {
+      "id": "it-10",
+      "department": "it",
+      "question": "How should email synchronisation issues and unexpected mailbox forwarding rules be handled?",
+      "retrieved_chunk_ids": [
+        "company_it_kb_pdf#p4_c9",
+        "company_it_kb_pdf#p4_c12",
+        "company_it_kb_pdf#p6_c18",
+        "company_it_kb_pdf#p6_c19"
+      ],
+      "relevant_chunk_ids": [
+        "company_it_kb_pdf#p4_c9",
+        "company_it_kb_pdf#p7_c20"
+      ],
+      "answer": "- **Email\u2011synchronisation problems** \u2013 First verify that the device has an active Internet connection and that the mailbox is not full.\u202fConfirm whether the same problem appears when using the approved web\u2011mail portal.\u202fRestart the email client, then inspect the Junk/Spam, Deleted Items, archive folders and any mailbox rules that might be moving messages\u202f(Source: Company_IT_KB.pdf (Page\u202f4)).\n\n- **Unexpected mailbox forwarding rules** \u2013 Any un\u2011requested forwarding rule, repeated sign\u2011in prompts, messages sent without the user\u2019s knowledge, or other suspicious account activity must be reported immediately through the proper IT or security channel\u202f(Source: Company_IT_KB.pdf (Page\u202f4)).",
+      "reference": "Check internet connectivity, mailbox storage, and approved webmail, restart the email app, and check Junk/Spam, Deleted Items, archive folders, and mailbox rules. Report repeated sign-in prompts, messages sent without your knowledge, or unexpected forwarding rules immediately.",
+      "ragas": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.9673,
+        "context_precision": 1.0,
+        "context_recall": 1.0
+      }
+    },
+    {
+      "id": "it-11",
+      "department": "it",
+      "question": "What should I do if a company laptop repeatedly crashes, overheats, or cannot boot?",
+      "retrieved_chunk_ids": [
+        "company_it_kb_pdf#p7_c20",
+        "company_it_kb_pdf#p7_c21",
+        "company_it_kb_pdf#p4_c10",
+        "company_it_kb_pdf#p4_c12"
+      ],
+      "relevant_chunk_ids": [
+        "company_it_kb_pdf#p4_c10",
+        "company_it_kb_pdf#p7_c20",
+        "company_it_kb_pdf#p7_c21"
+      ],
+      "answer": "If a company laptop keeps crashing, overheats or won\u2019t boot, you should\u202f:\n\n1. **Record the details** \u2013 note the asset tag (or serial number), any error codes or messages, the time of each failure and any recent updates or hardware changes.  \n2. **Stop repeated unsafe actions** \u2013 avoid repeatedly trying to power\u2011on, reboot or otherwise \u201cforce\u201d the machine, as this can worsen the problem.  \n3. **Contact IT/Service\u202fDesk** \u2013 report the incident promptly, providing the information you recorded so the support team can investigate and, if needed, remotely lock or replace the device.  \n\n(Source: Company_IT_KB.pdf, p.\u202f4 \u2013 \u201cRepeated crashes, overheating or boot failure\u201d and p.\u202f7 \u2013 \u201cLaptop crash \u2026 Device cannot boot, overheats or repeatedly crashes.\u201d)",
+      "reference": "Record the device asset tag, error code, time of failure, and any recent update or hardware change; stop repeated attempts that could worsen the issue and contact the Service Desk.",
+      "ragas": {
+        "faithfulness": 0.6667,
+        "answer_relevancy": 0.9825,
+        "context_precision": 1.0,
+        "context_recall": 1.0
+      }
+    },
+    {
+      "id": "it-12",
+      "department": "it",
+      "question": "What should I do if a company laptop is lost or stolen?",
+      "retrieved_chunk_ids": [
+        "company_it_kb_pdf#p7_c20",
+        "company_it_kb_pdf#p4_c10",
+        "company_it_kb_pdf#p6_c19",
+        "company_it_kb_pdf#p4_c11"
+      ],
+      "relevant_chunk_ids": [
+        "company_it_kb_pdf#p4_c10",
+        "company_it_kb_pdf#p7_c20"
+      ],
+      "answer": "If a company laptop is lost or stolen, you should **report it right away** to both the IT department and your manager.\u202fWhen you report, include the laptop\u2019s type, asset tag or serial number, the last known location, the approximate time it was lost or stolen, and your contact details.\u202fDo **not** try to retrieve the device yourself\u2014IT will handle remote locking or wiping of the device under the approved procedures.  \n\n**Sources**  \n- Company_IT_KB.pdf, p.\u202f7 \u2013 \u201cImmediately notify IT and your manager\u2026 Provide the asset tag, last known location and approximate time. Do not attempt to recover the device yourself.\u201d  \n- Company_IT_KB.pdf, p.\u202f4 \u2013 \u201cReport a lost, stolen or damaged company device immediately to IT and the employee's manager\u2026 Do not attempt to recover a stolen device. IT may remotely lock or wipe a managed device under approved procedures.\u201d",
+      "reference": "Immediately notify IT and your manager, providing device type, asset tag or serial number, last known location, approximate time, and contact details; do not attempt to recover a stolen device yourself.",
+      "ragas": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.9968,
+        "context_precision": 0.9167,
+        "context_recall": 1.0
+      }
+    },
+    {
+      "id": "it-13",
+      "department": "it",
+      "question": "Can I install software from any public website on a company-managed device?",
+      "retrieved_chunk_ids": [
+        "company_it_kb_pdf#p4_c11",
+        "company_it_kb_pdf#p4_c10",
+        "company_it_kb_pdf#p8_c24",
+        "company_it_kb_pdf#p6_c19"
+      ],
+      "relevant_chunk_ids": [
+        "company_it_kb_pdf#p4_c11",
+        "company_it_kb_pdf#p6_c19"
+      ],
+      "answer": "No.\u202fSoftware may only be installed on company\u2011managed devices after obtaining the required approval and passing IT\u2019s licensing, security and compatibility review. Employees are prohibited from using personal administrator accounts, unapproved download sites or portable tools to bypass these controls (Company_IT_KB.pdf, p.\u202f4; p.\u202f6, Q4).",
+      "reference": "No. Obtain approval before installing software; a request must include software name, vendor or official website, business purpose, required version, project or team, required access level, and manager approval where applicable.",
+      "ragas": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.8935,
+        "context_precision": 0.8056,
+        "context_recall": 1.0
+      }
+    },
+    {
+      "id": "it-14",
+      "department": "it",
+      "question": "How should suspected phishing and suspected malware or ransomware be handled?",
+      "retrieved_chunk_ids": [
+        "company_it_kb_pdf#p5_c14",
+        "company_it_kb_pdf#p5_c15",
+        "company_it_kb_pdf#p4_c9",
+        "company_it_kb_pdf#p7_c21"
+      ],
+      "relevant_chunk_ids": [
+        "company_it_kb_pdf#p5_c14",
+        "company_it_kb_pdf#p5_c15",
+        "company_it_kb_pdf#p7_c21"
+      ],
+      "answer": "**Suspected phishing** \u2013\u202fDo not click any suspicious links, open unexpected attachments, reply to the sender, or forward the message to others.\u202fReport the message immediately through the company\u2019s approved security\u2011reporting channel.\u202f(Source: Company_IT_KB.pdf (Page\u202f5))\n\n**Suspected malware or ransomware** \u2013\u202fCease all interaction with the suspicious file or message.\u202fDo not try to delete the malware, run any unapproved cleanup tools, or erase evidence.\u202fFollow the incident\u2011response procedure and contact IT or the Security team right away.\u202f(Source: Company_IT_KB.pdf (Page\u202f5))",
+      "reference": "For suspected phishing, do not click links, open attachments, reply, or forward\u2014report it via the approved channel. For malware or ransomware, stop interacting with suspicious files, do not run unapproved cleanup tools or delete evidence, preserve details, and contact IT or Security immediately.",
+      "ragas": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.9418,
+        "context_precision": 0.75,
+        "context_recall": 1.0
+      }
+    },
+    {
+      "id": "it-15",
+      "department": "it",
+      "question": "Who investigates a production database failure and what must a production change request include?",
+      "retrieved_chunk_ids": [
+        "company_it_kb_pdf#p5_c16",
+        "company_it_kb_pdf#p6_c17",
+        "company_it_kb_pdf#p5_c13",
+        "company_it_kb_pdf#p6_c19"
+      ],
+      "relevant_chunk_ids": [
+        "company_it_kb_pdf#p5_c13",
+        "company_it_kb_pdf#p6_c17",
+        "company_it_kb_pdf#p6_c19"
+      ],
+      "answer": "A production database failure is investigated by the **database or infrastructure team** (employees only report the application, error, time and impact)\u3010Company_IT_KB.pdf (Page\u202f6)\u3011.  \n\nA production change request must contain **purpose, systems affected, implementation steps, expected impact, planned date and time, testing plan, rollback plan and the responsible owner**\u3010Company_IT_KB.pdf (Page\u202f6)\u3011.",
+      "reference": "The database or infrastructure team investigates production database failures (employees must not attempt direct repairs). A change request must describe purpose, affected systems, implementation steps, expected impact, planned date and time, testing plan, rollback plan, and responsible owner.",
+      "ragas": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.9763,
+        "context_precision": 0.6389,
+        "context_recall": 1.0
+      }
+    },
+    {
+      "id": "leg-01",
+      "department": "legal",
+      "question": "Who maintains the Legal Policy Manual and what is its review cycle?",
+      "retrieved_chunk_ids": [
+        "company_legal_kb_pdf#p2_c2",
+        "company_legal_kb_pdf#p1_c1",
+        "company_legal_kb_pdf#p6_c15",
+        "company_legal_kb_pdf#p3_c5"
+      ],
+      "relevant_chunk_ids": [
+        "company_legal_kb_pdf#p2_c2"
+      ],
+      "answer": "The Legal Policy Manual is **maintained by the Legal Department**. Its **review cycle is every\u202f12\u202fmonths or whenever there is a material legal or policy change**\u3010Company_Legal_KB.pdf (Page\u202f2)\u3011.",
+      "reference": "The Legal Department maintains the manual, and its review cycle is every 12 months or after a material legal or policy change.",
+      "ragas": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 1.0,
+        "context_precision": 1.0,
+        "context_recall": 1.0
+      }
+    },
+    {
+      "id": "leg-02",
+      "department": "legal",
+      "question": "What information must be included in a legal request and what actions are prohibited?",
+      "retrieved_chunk_ids": [
+        "company_legal_kb_pdf#p2_c3",
+        "company_legal_kb_pdf#p6_c14",
+        "company_legal_kb_pdf#p6_c15",
+        "company_legal_kb_pdf#p4_c9"
+      ],
+      "relevant_chunk_ids": [
+        "company_legal_kb_pdf#p2_c3",
+        "company_legal_kb_pdf#p2_c4"
+      ],
+      "answer": "**Information that must be included in a legal request**\n\nWhen an employee submits a legal request through the company\u2011approved channel, the request must contain the following items\u202f[Source: Company_Legal_KB.pdf (Page\u202f2)]:  \n\n| Required element | What to provide |\n|------------------|-----------------|\n| **Request summary** | A short explanation of the question or business need. |\n| **Business owner** | Name or team responsible for the request. |\n| **Parties involved** | Relevant customer, supplier, partner or other organisation. |\n| **Key dates** | Signing deadline, response deadline or any relevant event date. |\n| **Documents** | Attach the relevant draft, notice or supporting material using the approved channel. |\n| **Risk or urgency** | Explain any known risk, urgency or deadline pressure. |\n\n**Prohibited actions**\n\nThe manual lists several actions employees must **not** take when handling legal matters\u202f[Source: Company_Legal_KB.pdf (Page\u202f4)]:  \n\n* Do **not** ignore, alter, or destroy the communication (e.g., court document, regulator notice, subpoena).  \n* Do **not** respond on behalf of the company unless expressly authorised.  \n* Do **not** admit liability or make any commitments.  \n* Do **not** send confidential documents to personal email accounts or to unauthorised recipients (as noted in the request\u2011submission guidance)\u202f[Source: Company_Legal_KB.pdf (Page\u202f2)].  \n\nIn addition, employees must preserve related emails, messages, files and records and follow any document\u2011preservation instructions issued by Legal.",
+      "reference": "Include a request summary, business owner, parties involved, key dates, supporting documents through an approved channel, and risk or urgency. Do not sign an agreement, promise a legal outcome, delete relevant records, or share privileged communications without authorisation.",
+      "ragas": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.9333,
+        "context_precision": 0.5,
+        "context_recall": 0.5
+      }
+    },
+    {
+      "id": "leg-03",
+      "department": "legal",
+      "question": "What are the six steps in the Contract Review Procedure?",
+      "retrieved_chunk_ids": [
+        "company_legal_kb_pdf#p3_c5",
+        "company_legal_kb_pdf#p5_c11",
+        "company_legal_kb_pdf#p2_c2",
+        "company_legal_kb_pdf#p6_c14"
+      ],
+      "relevant_chunk_ids": [
+        "company_legal_kb_pdf#p3_c5"
+      ],
+      "answer": "The Contract Review Procedure consists of six sequential steps:\n\n1. **Submit** \u2013 Provide the complete draft, counter\u2011party details, business purpose and the requested completion date.  \n2. **Initial check** \u2013 Legal verifies that the request contains sufficient information and determines the appropriate review area.  \n3. **Review** \u2013 Legal examines the contract terms (scope, payment, liability, confidentiality, data handling, termination, dispute provisions, etc.).  \n4. **Resolve comments** \u2013 The business owner and counter\u2011party discuss any proposed changes; material legal issues are referred back to Legal.  \n5. **Approve** \u2013 Obtain all required business, finance, security, privacy and legal approvals.  \n6. **Sign and store** \u2013 An authorised signatory executes the final approved version and stores it in the approved repository.  \n\n(Source: Company_Legal_KB.pdf, Page\u202f3)",
+      "reference": "The six steps are Submit, Initial check, Review, Resolve comments, Approve (obtaining business, finance, security, privacy, and legal approvals), and Sign and store by an authorised signatory.",
+      "ragas": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.9542,
+        "context_precision": 1.0,
+        "context_recall": 1.0
+      }
+    },
+    {
+      "id": "leg-04",
+      "department": "legal",
+      "generator_model": "openai/gpt-oss-20b",
+      "question": "Can an email discussion or unsigned draft be treated as an executed contract, or can approved terms be altered after review?",
+      "retrieved_chunk_ids": [
+        "company_legal_kb_pdf#p5_c13",
+        "company_legal_kb_pdf#p3_c5",
+        "company_legal_kb_pdf#p3_c6",
+        "company_legal_kb_pdf#p5_c12"
+      ],
+      "relevant_chunk_ids": [
+        "company_legal_kb_pdf#p3_c5",
+        "company_legal_kb_pdf#p3_c6"
+      ],
+      "answer": "No. An email discussion or an unsigned draft is **not** an executed agreement, and approved terms cannot be changed after review without obtaining any required re\u2011approval.  \nSource: Company_Legal_KB.pdf (Page\u202f3) \u2013 \u201cDo not treat an email discussion or an unsigned draft as an executed agreement. Do not change approved terms after review without obtaining any required re\u2011approval.\u201d",
+      "reference": "No. Do not treat an email discussion or unsigned draft as an executed agreement, and do not change approved terms after review without obtaining any required re-approval.",
+      "ragas": {
+        "faithfulness": 0.6667,
+        "answer_relevancy": 0.8809,
+        "context_precision": 0.5833,
+        "context_recall": 1.0
+      }
+    },
+    {
+      "id": "leg-05",
+      "department": "legal",
+      "generator_model": "openai/gpt-oss-120b",
+      "question": "When is an NDA required and what should I do if a customer sends their own NDA?",
+      "retrieved_chunk_ids": [
+        "company_legal_kb_pdf#p3_c6",
+        "company_legal_kb_pdf#p5_c12",
+        "company_legal_kb_pdf#p3_c7",
+        "company_legal_kb_pdf#p2_c3"
+      ],
+      "relevant_chunk_ids": [
+        "company_legal_kb_pdf#p3_c6",
+        "company_legal_kb_pdf#p5_c12"
+      ],
+      "answer": "An NDA is needed any time you are going to disclose non\u2011public or confidential company information to an external party **unless** an already\u2011approved agreement or process covers that disclosure.\u202fTypical triggers are a vendor requesting company documents or any other situation where confidential data will be shared (Company_Legal_KB.pdf\u202fPage\u202f3).\n\nIf a customer sends you its own NDA, you must **forward the complete draft to Legal for review before signing** (Company_Legal_KB.pdf\u202fPage\u202f12). Only after Legal\u2019s approval (or an explicit, approved process that permits signing) should the NDA be executed.",
+      "reference": "Request NDA review before sharing non-public company information with an external party unless an approved agreement or process already covers the disclosure. If the other party sends its own NDA, submit the complete draft to Legal for review before signing.",
+      "ragas": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.8099,
+        "context_precision": 1.0,
+        "context_recall": 1.0
+      }
+    },
+    {
+      "id": "leg-06",
+      "department": "legal",
+      "generator_model": "openai/gpt-oss-20b",
+      "question": "What should I do if an NDA has expired or confidential information was accidentally shared?",
+      "retrieved_chunk_ids": [
+        "company_legal_kb_pdf#p3_c6",
+        "company_legal_kb_pdf#p3_c7",
+        "company_legal_kb_pdf#p5_c12",
+        "company_legal_kb_pdf#p2_c3"
+      ],
+      "relevant_chunk_ids": [
+        "company_legal_kb_pdf#p3_c6",
+        "company_legal_kb_pdf#p6_c14"
+      ],
+      "answer": "If an NDA has expired or its scope is unclear, you should **ask Legal to review the agreement before relying on it for any new disclosure** (Source: Company_Legal_KB.pdf (Page 3)).  \n\nIf confidential information was shared by mistake, you should **notify the appropriate manager and Legal promptly; involve Security or Privacy when relevant** (Source: Company_Legal_KB.pdf (Page 3)).",
+      "reference": "If an NDA has expired or its scope is unclear, ask Legal to review before relying on it for a new disclosure. If confidential information was shared by mistake, notify the appropriate manager and Legal promptly and involve Security or Privacy when relevant.",
+      "ragas": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.9549,
+        "context_precision": 0.8333,
+        "context_recall": 1.0
+      }
+    },
+    {
+      "id": "leg-07",
+      "department": "legal",
+      "generator_model": "openai/gpt-oss-20b",
+      "question": "What are the handling requirements for confidential data, including uploading documents to public AI tools?",
+      "retrieved_chunk_ids": [
+        "company_legal_kb_pdf#p3_c7",
+        "company_legal_kb_pdf#p4_c8",
+        "company_legal_kb_pdf#p2_c3",
+        "company_legal_kb_pdf#p6_c14"
+      ],
+      "relevant_chunk_ids": [
+        "company_legal_kb_pdf#p3_c7",
+        "company_legal_kb_pdf#p5_c12"
+      ],
+      "answer": "Employees must handle confidential information and personal data only for authorised business purposes and through approved systems. The basic handling requirements are:\n\n* Verify the recipient before sending confidential information.  \n* Use approved storage and file\u2011sharing tools.  \n* Follow access permissions and retention requirements.  \n* **Do not upload company information to personal cloud storage or unapproved AI tools.**  \n* Report suspected loss, unauthorised access or accidental disclosure promptly.  \n\n(Source: Company_Legal_KB.pdf (Page\u202f3))",
+      "reference": "Verify the recipient, use approved storage and file-sharing tools, follow access permissions and retention rules, do not upload confidential company information to personal cloud storage or unapproved public AI tools, and report suspected loss or disclosure promptly.",
+      "ragas": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.8171,
+        "context_precision": 0.8333,
+        "context_recall": 1.0
+      }
+    },
+    {
+      "id": "leg-08",
+      "department": "legal",
+      "generator_model": "openai/gpt-oss-20b",
+      "question": "Can I copy code or material found on a public website into a company product?",
+      "retrieved_chunk_ids": [
+        "company_legal_kb_pdf#p4_c8",
+        "company_legal_kb_pdf#p5_c13",
+        "company_legal_kb_pdf#p6_c14",
+        "company_legal_kb_pdf#p5_c12"
+      ],
+      "relevant_chunk_ids": [
+        "company_legal_kb_pdf#p4_c8",
+        "company_legal_kb_pdf#p5_c13"
+      ],
+      "answer": "No. You should not assume that code or other material found on a public website is free to copy, modify, distribute or use commercially. Before incorporating it into a company product, check the licence that applies to the material and follow the company\u2019s software and open\u2011source review process.  \n\n(Source: Company_Legal_KB.pdf (Page\u202f5))",
+      "reference": "No. Do not assume online material is free to copy, modify, or use commercially; check the licence terms and follow the company's software and open-source review process.",
+      "ragas": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.8515,
+        "context_precision": 1.0,
+        "context_recall": 1.0
+      }
+    },
+    {
+      "id": "leg-09",
+      "department": "legal",
+      "generator_model": "openai/gpt-oss-20b",
+      "question": "What rules apply to company logos or branding and suspected copying or misuse of IP?",
+      "retrieved_chunk_ids": [
+        "company_legal_kb_pdf#p4_c8",
+        "company_legal_kb_pdf#p6_c14",
+        "company_legal_kb_pdf#p2_c2",
+        "company_legal_kb_pdf#p5_c13"
+      ],
+      "relevant_chunk_ids": [
+        "company_legal_kb_pdf#p4_c8"
+      ],
+      "answer": "**Rules for company logos or branding**  \n- Use only approved assets and follow brand permissions.  \n  (Source: Company_Legal_KB.pdf (Page 4))\n\n**Rules for suspected copying or misuse of IP**  \n- Preserve relevant information and contact Legal.  \n- Do not assume that material found online is free to copy, modify, distribute or use commercially; refer uncertain ownership or licence questions to Legal.  \n  (Source: Company_Legal_KB.pdf (Page 4))",
+      "reference": "Use only approved assets and follow brand permissions for company logos or branding; for suspected copying or misuse, preserve relevant information and contact Legal.",
+      "ragas": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.8475,
+        "context_precision": 1.0,
+        "context_recall": 1.0
+      }
+    }
+  ]
+}
